@@ -89,6 +89,10 @@ Python 3.11+. On Windows use the venv executables directly.
   checks (`git status`, `git rev-parse --is-inside-work-tree`, create and delete a temporary
   file in `.git`) before any git command that changes state. Details: step 2 of
   [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md).
+- **Incident and support cards (R5.7).** Every production incident, user-reported bug or
+  support request gets a ClickUp card within 1 hour of detection, with an owner, a priority,
+  a due date and a link to the issue or commit. Use the incident issue template
+  (`.github/ISSUE_TEMPLATE/incident.md`) for the write-up.
 
 ## Project map
 
