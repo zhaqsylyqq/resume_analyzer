@@ -85,6 +85,10 @@ Python 3.11+. On Windows use the venv executables directly.
 - **Test data** is synthetic only. No real people's resumes in the repo.
 - **One process per database.** SQLite and the background job runner live in the web
   process; never run two app processes on one `instance/app.db`.
+- **Probe before git (I-01).** On the server, or in any folder with live data, run read-only
+  checks (`git status`, `git rev-parse --is-inside-work-tree`, create and delete a temporary
+  file in `.git`) before any git command that changes state. Details: step 2 of
+  [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md).
 
 ## Project map
 

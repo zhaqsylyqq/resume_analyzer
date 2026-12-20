@@ -7,8 +7,13 @@ Run it for every release to the live site. Write the result in the work log.
 ## Before switching code on the server
 
 1. All CI checks of the PR are green and the PR is merged (see the PR template).
-2. Git on the server machine works without errors: a test file in `.git` can be created **and
-   deleted**. If deletion is refused, stop and fix permissions first (lesson of 24.11).
+2. **Probe before git.** Before any git command that changes state (`checkout`, `switch`, `pull`,
+   `merge`, `reset`) on the server machine or in any folder with live data, run read-only
+   checks first: `git status`, `git rev-parse --is-inside-work-tree`, and a test file in
+   `.git` that can be created **and deleted**. Only if all three pass, run the changing
+   command. If deletion is refused or a check fails, stop and fix permissions first (lesson
+   of 24.11: a failed `git checkout` left unreviewed code on the disk and a scheduled backup
+   ran with it; see `docs/specs/OPS-readonly-commands.md`).
 3. `flask --app app db-check` shows the expected schema and record counts.
 4. A fresh backup exists: `backup` (and `backup-offsite` when the USB drive is in), then
    `restore-check` passes.
